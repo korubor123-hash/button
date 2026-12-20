@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0d12">
+  <title>THE BUTTON — One button. One world.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="scene-layer" id="sceneLayer" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="THE BUTTON home"><span class="brand-mark">●</span> THE BUTTON</a>
+    <nav><a href="#events" data-i18n="navEvents">Events</a><a href="#about" data-i18n="navAbout">About</a></nav>
+    <div class="header-actions">
+      <span class="online"><i></i><span data-i18n="online">ONLINE</span></span>
+      <button class="language" id="languageBtn" aria-label="Change language">RU</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="worldAlive">THE WORLD IS ALIVE</span></div>
+      <h1 data-i18n="headline">WHAT WILL<br><em>HAPPEN NEXT?</em></h1>
+      <p class="subtitle" data-i18n="subtitle">One button. One world. Infinite possibilities.</p>
+
+      <div class="button-wrap">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <button class="big-button" id="pressButton" aria-label="Press the button">
+          <span class="button-shine"></span><span class="button-label" data-i18n="press">PRESS</span>
+        </button>
+      </div>
+      <p class="hint" id="hint" data-i18n="hint">Dare to change the world?</p>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-value" id="pressCount">0</span><span class="stat-label" data-i18n="totalPresses">TOTAL PRESSES</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-value" id="eventCount">0</span><span class="stat-label" data-i18n="eventsTriggered">EVENTS TRIGGERED</span></div>
+      </div>
+
+      <article class="event-card" aria-live="polite">
+        <div class="event-top"><span class="event-dot"></span><span data-i18n="latestEvent">LATEST EVENT</span><span class="event-time" id="eventTime">—</span></div>
+        <div class="event-title" id="eventTitle" data-i18n="waiting">Waiting for the first press...</div><span class="theme-tag" id="themeTag">DEFAULT WORLD</span>
+        <p id="eventDescription" data-i18n="waitingDesc">The next click might change everything.</p>
+      </article>
+      <p class="notice" data-i18n="localNotice">Prototype mode: your progress is saved in this browser only.</p>
+    </section>
+
+    <section class="lower-grid" id="events">
+      <article class="panel">
+        <div class="panel-heading"><div><span class="mini-label" data-i18n="activity">ACTIVITY</span><h2 data-i18n="eventHistory">Event history</h2></div><span class="count-pill" id="historyCount">0</span></div>
+        <ul class="history-list" id="historyList"><li class="empty" data-i18n="noEvents">No events yet. Be the first.</li></ul>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><span class="mini-label" data-i18n="activity">ACTIVITY</span><h2>7-day press graph</h2></div><span class="count-pill" id="chartTotal">0</span></div>
+        <div class="activity-chart" id="activityChart" aria-label="Presses during the last seven days"></div>
+        <p class="chart-caption">Your local activity · last 7 days</p>
+      </article>
+      <article class="panel world-panel" id="about">
+        <span class="mini-label" data-i18n="theExperiment">THE EXPERIMENT</span>
+        <h2 data-i18n="aboutTitle">A tiny action.<br>A changing world.</h2>
+        <p data-i18n="aboutText">Every press adds to the story. Reach milestones, discover rare events, and see how a simple button can make a little corner of the internet feel alive.</p>
+        <div class="milestone"><span data-i18n="nextMilestone">NEXT MILESTONE</span><strong id="nextMilestone">10 presses</strong></div>
+        <div class="progress"><span id="progressBar"></span></div>
+      </article>
+    </section>
+  </main>
+  <footer><span>THE BUTTON © <span id="year"></span></span><span data-i18n="footer">Made for curious minds.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
